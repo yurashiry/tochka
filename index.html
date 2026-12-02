@@ -1210,12 +1210,13 @@
   </footer>
 
   <script>
-    // Настройки Telegram (чтобы добавить второго получателя, впишите его ID через запятую, например: '5657910395, 123456789')
-    const TELEGRAM_BOT_TOKEN = '9208408445:AAGZMwEo3FYwf2Vj3JgBu9UAIa_4tjVchq0';
+    // 1. Вставьте сюда токен вашего бота от @BotFather
+    const TELEGRAM_BOT_TOKEN = '9208408445:AAGlz4Wc5ZL1svfr23UymEyZuN-vVAX_ly4';
+    // 2. Вставьте ваш Telegram ID (можно несколько через запятую: '123456789, 987654321')
     const TELEGRAM_CHAT_IDS = '5657910395';
 
     (function () {
-      // 1. Анимация появления секций
+      // Анимация появления секций
       const root = document.documentElement;
       const targets = Array.from(document.querySelectorAll('[data-reveal]'));
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1235,7 +1236,7 @@
         targets.forEach(el => observer.observe(el));
       }
 
-      // 2. Выбор тарифа
+      // Выбор тарифа
       const interestSelect = document.getElementById('req-interest');
       document.querySelectorAll('[data-choose-tariff]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1244,7 +1245,7 @@
         });
       });
 
-      // 3. Лайтбокс примеров
+      // Лайтбокс примеров
       const EXAMPLES = {
         yurkevich: {
           name: 'Юркевич Эльдар Викторович',
@@ -1299,7 +1300,7 @@
       lb?.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb && !lb.hidden) closeLightbox(); });
 
-      // 4. Отправка заявки в Telegram (всем ID из TELEGRAM_CHAT_IDS)
+      // Отправка заявки в Telegram
       const INTEREST_LABELS = {
         base: 'Базовый — 10 000 ₽',
         extended: 'Расширенный — 15 000 ₽',
@@ -1307,6 +1308,7 @@
         advice: 'Пока не знаю — нужен совет'
       };
 
+      // Исправлено экранирование HTML для Telegram API
       function escapeHtml(str) {
         return String(str)
           .replace(/&/g, '&')
